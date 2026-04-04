@@ -1,11 +1,15 @@
+// Auth 2.0 barrel exports
+// Domain
+export * from './domain/index';
 export * from './domain/otp';
 export * from './domain/subscription';
 export * from './domain/errors';
-export * from './ports/otp-repository';
-export * from './ports/subscription-repository';
-export * from './use-cases/send-otp';
-export * from './use-cases/verify-otp';
-export * from './use-cases/register-tenant';
-export * from './adapters/prisma-otp-repository';
-export * from './adapters/prisma-subscription-repository';
-export * from './adapters/prisma-tenant-repository';
+
+// Ports
+export * from './ports/index';
+
+// Use cases
+export * from './use-cases/index';
+
+// Adapters
+export * from './adapters/index';

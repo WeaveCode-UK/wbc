@@ -2,24 +2,6 @@ import { prisma } from '@wbc/db';
 import type { SaleRepository } from '../ports/sale-repository';
 import type { Sale, SaleItem } from '../domain/entities';
 
-function mapSaleFromPrisma(sale: Record<string, unknown>): Sale {
-  return {
-    ...sale,
-    discount: Number(sale.discount),
-    total: Number(sale.total),
-    cashbackUsed: Number(sale.cashbackUsed),
-    cashbackGenerated: Number(sale.cashbackGenerated),
-  } as Sale;
-}
-
-function mapSaleItemFromPrisma(item: Record<string, unknown>): SaleItem {
-  return {
-    ...item,
-    unitPrice: Number(item.unitPrice),
-    subtotal: Number(item.subtotal),
-  } as SaleItem;
-}
-
 export class PrismaSaleRepository implements SaleRepository {
   async findById(tenantId: string, id: string): Promise<(Sale & { items: SaleItem[] }) | null> {
     const sale = await prisma.sale.findFirst({
@@ -28,8 +10,16 @@ export class PrismaSaleRepository implements SaleRepository {
     });
     if (!sale) return null;
     return {
-      ...mapSaleFromPrisma(sale as unknown as Record<string, unknown>),
-      items: sale.items.map((i) => mapSaleItemFromPrisma(i as unknown as Record<string, unknown>)),
+      ...sale,
+      discount: Number(sale.discount),
+      total: Number(sale.total),
+      cashbackUsed: Number(sale.cashbackUsed),
+      cashbackGenerated: Number(sale.cashbackGenerated),
+      items: sale.items.map((i) => ({
+        ...i,
+        unitPrice: Number(i.unitPrice),
+        subtotal: Number(i.subtotal),
+      })),
     } as Sale & { items: SaleItem[] };
   }
 
@@ -44,7 +34,7 @@ export class PrismaSaleRepository implements SaleRepository {
     ]);
 
     return {
-      data: data.map((s) => mapSaleFromPrisma(s as unknown as Record<string, unknown>)),
+      data: data.map((s) => ({ ...s, discount: Number(s.discount), total: Number(s.total), cashbackUsed: Number(s.cashbackUsed), cashbackGenerated: Number(s.cashbackGenerated) })) as Sale[],
       total,
     };
   }
@@ -74,7 +64,7 @@ export class PrismaSaleRepository implements SaleRepository {
       },
     });
 
-    return mapSaleFromPrisma(sale as unknown as Record<string, unknown>);
+    return { ...sale, discount: Number(sale.discount), total: Number(sale.total), cashbackUsed: Number(sale.cashbackUsed), cashbackGenerated: Number(sale.cashbackGenerated) } as Sale;
   }
 
   async updateStatus(tenantId: string, id: string, status: string): Promise<Sale> {
@@ -82,7 +72,7 @@ export class PrismaSaleRepository implements SaleRepository {
       where: { id },
       data: { status: status as 'DRAFT' | 'CONFIRMED' | 'SEPARATED' | 'SHIPPED' | 'DELIVERED' | 'CANCELLED' },
     });
-    return mapSaleFromPrisma(sale as unknown as Record<string, unknown>);
+    return { ...sale, discount: Number(sale.discount), total: Number(sale.total), cashbackUsed: Number(sale.cashbackUsed), cashbackGenerated: Number(sale.cashbackGenerated) } as Sale;
   }
 
   async delete(tenantId: string, id: string): Promise<void> {

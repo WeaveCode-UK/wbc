@@ -4,21 +4,33 @@
 - dominio: codigo-manutenibilidade
 - run_id: 2026-03-26_00-30-00
 - branch: fix/codigo-manutenibilidade/2026-03-26_00-30-00
+<<<<<<< Updated upstream
 - data_inicio: 2026-04-05 10:00:00
 - ultima_atualizacao: 2026-04-05 11:00:00
 - fase_atual: revisor
 - status: em_andamento
+=======
+- ultima_atualizacao: 2026-04-05 11:30:00
+- fase_atual: concluido
+- status: concluido
+>>>>>>> Stashed changes
 
 ## Resumo de Progresso
 - total_aprovados: 7
 - corrigidos_executor: 7
+<<<<<<< Updated upstream
 - revisados_revisor: 0
 - corrigidos_pelo_revisor: 0
+=======
+- revisados_revisor: 7
+- corrigidos_pelo_revisor: 1
+>>>>>>> Stashed changes
 - nao_corrigiveis: 1
 - nao_aprovados: 0
 - pendentes: 0
 
 ## Achados
+<<<<<<< Updated upstream
 
 ### ACH-007
 - titulo: Web auth handler acessa Prisma diretamente
@@ -128,3 +140,13 @@
 - commit_executor: none
 - commit_revisor: none
 - observacoes: Achado positivo — sem ação necessária
+=======
+- ACH-007: executor=corrigido revisor=aprovado
+- ACH-001: executor=corrigido revisor=aprovado
+- ACH-005: executor=corrigido revisor=aprovado
+- ACH-006: executor=corrigido revisor=aprovado
+- ACH-004: executor=corrigido revisor=aprovado
+- ACH-002: executor=corrigido revisor=corrigido_com_revisao commit_revisor=269e267
+- ACH-003: executor=corrigido revisor=aprovado
+- ACH-008: nao_aplicavel
+>>>>>>> Stashed changes

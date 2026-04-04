@@ -5,18 +5,18 @@
 - run_id: 2026-03-26_00-30-00
 - branch: fix/codigo-manutenibilidade/2026-03-26_00-30-00
 - data_inicio: 2026-04-05 10:00:00
-- ultima_atualizacao: 2026-04-05 10:00:00
+- ultima_atualizacao: 2026-04-05 10:20:00
 - fase_atual: executor
 - status: em_andamento
 
 ## Resumo de Progresso
 - total_aprovados: 7
-- corrigidos_executor: 0
+- corrigidos_executor: 1
 - revisados_revisor: 0
 - corrigidos_pelo_revisor: 0
 - nao_corrigiveis: 1
 - nao_aprovados: 0
-- pendentes: 7
+- pendentes: 6
 
 ## Achados
 
@@ -24,11 +24,14 @@
 - titulo: Web auth handler acessa Prisma diretamente
 - severidade: medio
 - classificacao: corrigivel
-- status_executor: pendente
+- status_executor: corrigido
+- commit_executor: 89f03ef
+- arquivos_alterados:
+  - apps/web/src/app/api/send-otp/route.ts
+- descricao_correcao: Import relativo substituido por alias workspace
 - status_revisor: pendente
-- commit_executor: none
 - commit_revisor: none
-- observacoes: none
+- observacoes: Parcialmente pre-resolvido pela migracao Auth 2.0
 
 ### ACH-001
 - titulo: Telas mobile excessivamente grandes
